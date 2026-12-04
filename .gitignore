@@ -1,0 +1,127 @@
+# ==============================================================================
+# USUComms Root .gitignore
+# Tech stack: React + Vite + Tailwind CSS v4 (client/)
+#             Node.js + Express + Socket.io + Prisma MySQL (server/)
+# ==============================================================================
+
+# --- Dependencies & Package Caches ---
+node_modules/
+.pnp
+.pnp.*
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+.eslintcache
+.stylelintcache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+vendor/
+
+# --- Environment Variables & Secrets ---
+.env
+.env.*
+*.env
+*.local
+!.env.example
+!.env.sample
+!.env.template
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+.secrets
+*.secret
+
+# --- Build, Bundle & Distribution Outputs ---
+dist/
+dist-ssr/
+build/
+out/
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+*.tsbuildinfo
+coverage/
+.nyc_output/
+*.tgz
+
+# --- Local Database & Prisma Local Artifacts ---
+# Note: *.sql is intentionally NOT ignored so Prisma migrations remain tracked.
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# --- Logs, Runtime & Temporary Files ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+pids/
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
+.tmp/
+.temp/
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# --- OS Metadata ---
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# --- IDE & Editor Metadata ---
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.user
+*.sw?
+*.sublime-workspace
+*.sublime-project

@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-ivory: #f7f8f3;
+  --color-surface: #e6ebdd;
+  --color-sage: #52796f;
+  --color-sage-dark: #42675e;
+  --color-sage-soft: #edf2e9;
+  --color-olive: #a3b18a;
+  --color-heading: #263d35;
+  --color-body: #65756b;
+  --color-border-soft: #dce3d6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-heading);
+    letter-spacing: -0.01em;
+  }
+}
+
+@keyframes p2pPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.animate-p2p-pulse {
+  animation: p2pPulse 2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.animate-p2p-pulse-delay {
+  animation: p2pPulse 2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  animation-delay: 0.9s;
+}

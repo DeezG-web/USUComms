@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum FriendshipStatus {
+  pending
+  accepted
+  rejected
+}
+
+model User {
+  id                 Int             @id @default(autoincrement())
+  name               String          @db.VarChar(255)
+  email              String          @unique @db.VarChar(255)
+  nim                String          @unique @db.VarChar(30)
+  role               String          @default("student") @db.VarChar(20)
+  accountStatus      String          @default("active") @map("account_status") @db.VarChar(20)
+  verificationStatus String          @default("pending") @map("verification_status") @db.VarChar(20)
+  faculty            String?         @db.VarChar(255)
+  studyProgram       String?         @map("study_program") @db.VarChar(255)
+  entryYear          Int?            @map("entry_year") @db.UnsignedSmallInt
+  avatar             String?         @db.VarChar(255)
+  bio                String?         @db.VarChar(500)
+  password           String          @db.VarChar(255)
+  isOnline           Boolean         @default(false) @map("is_online")
+  lastSeenAt         DateTime?       @map("last_seen_at")
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  preference             UserPreference?
+  activePeer             ActivePeer?
+  sentFriendRequests     Friendship[]    @relation("FriendshipSender")
+  receivedFriendRequests Friendship[]    @relation("FriendshipReceiver")
+
+  @@index([accountStatus])
+  @@index([isOnline, lastSeenAt])
+  @@map("users")
+}
+
+model UserPreference {
+  id                   Int      @id @default(autoincrement())
+  userId               Int      @unique @map("user_id")
+  showNameInMatch      Boolean  @default(true) @map("show_name_in_match")
+  showNimInMatch       Boolean  @default(false) @map("show_nim_in_match")
+  allowFriendRequests  Boolean  @default(true) @map("allow_friend_requests")
+  messageNotifications Boolean  @default(true) @map("message_notifications")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+model ActivePeer {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique @map("user_id")
+  peerId    String   @unique @map("peer_id") @db.VarChar(128)
+  status    String   @default("available") @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, updatedAt])
+  @@map("active_peers")
+}
+
+model Friendship {
+  id         Int              @id @default(autoincrement())
+  senderId   Int              @map("sender_id")
+  receiverId Int              @map("receiver_id")
+  status     FriendshipStatus @default(pending)
+  createdAt  DateTime         @default(now()) @map("created_at")
+  updatedAt  DateTime         @updatedAt @map("updated_at")
+
+  sender   User @relation("FriendshipSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("FriendshipReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@unique([senderId, receiverId])
+  @@index([receiverId, status])
+  @@index([senderId, status])
+  @@map("friendships")
+}
